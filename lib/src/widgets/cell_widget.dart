@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:minesweeper_flutter/src/models/cell.dart';
+import 'package:minesweeper_flutter/src/widgets/closed_cell_widget.dart';
+import 'package:minesweeper_flutter/src/widgets/opened_cell_widget.dart';
 
 class CellWidget extends StatelessWidget {
   final Cell cell;
@@ -8,21 +10,14 @@ class CellWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(onTap: onTap, child: Center(child: _child()));
-  }
-
-  Widget _child() {
-    if (!cell.isOpen) {
-      return Container(color: Colors.grey);
-    }
-    if (cell.hasMine) {
-      return const Text('💣');
-    }
-
-    if (cell.neighboringMines > 0) {
-      return Text('${cell.neighboringMines}');
-    }
-
-    return const SizedBox();
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        color: const Color(0xFFC0C0C0),
+        child: cell.isOpen
+            ? OpenedCellWidget(cell: cell, onTap: onTap)
+            : ClosedCellWidget(),
+      ),
+    );
   }
 }
