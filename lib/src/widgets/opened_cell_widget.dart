@@ -3,8 +3,7 @@ import 'package:minesweeper_flutter/src/models/cell.dart';
 
 class OpenedCellWidget extends StatelessWidget {
   final Cell cell;
-  final VoidCallback onTap;
-  const OpenedCellWidget({super.key, required this.cell, required this.onTap});
+  const OpenedCellWidget({super.key, required this.cell});
 
   @override
   Widget build(BuildContext context) {

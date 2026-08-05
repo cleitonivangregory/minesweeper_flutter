@@ -5,19 +5,22 @@ class GameFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('Campo Mina'),
-            Text(
-              'F',
-              style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
-            ),
-            Text('💣'),
-          ],
+        Text(
+          'Campo Mina',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
         ),
+        Text(
+          'F',
+          style: TextStyle(
+            color: Colors.blue,
+            fontWeight: FontWeight.bold,
+            fontSize: 32,
+          ),
+        ),
+        Text('💣', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24)),
       ],
     );
   }
