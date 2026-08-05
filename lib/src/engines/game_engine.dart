@@ -66,4 +66,18 @@ class GameEngine {
       }
     }
   }
+
+  bool openCell(Board board, int row, int column) {
+    final cell = board.cells[row][column];
+    cell.open();
+    return cell.hasMine;
+  }
+
+  void revealAll(Board board) {
+    for (final row in board.cells) {
+      for (final cell in row) {
+        cell.open();
+      }
+    }
+  }
 }

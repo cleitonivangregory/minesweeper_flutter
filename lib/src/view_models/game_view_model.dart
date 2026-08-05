@@ -12,8 +12,10 @@ class GameViewModel extends ChangeNotifier {
   }
 
   void openCell(int row, int column) {
-    final cell = board.cells[row][column];
-    cell.open();
+    final hitGame = _engine.openCell(board, row, column);
+    if (hitGame) {
+      _engine.revealAll(board);
+    }
     notifyListeners();
   }
 }
