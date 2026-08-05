@@ -8,7 +8,7 @@ class CellWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(onTap: onTap, child: _child());
+    return GestureDetector(onTap: onTap, child: Center(child: _child()));
   }
 
   Widget _child() {

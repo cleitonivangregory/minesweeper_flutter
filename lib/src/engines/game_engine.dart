@@ -58,10 +58,7 @@ class GameEngine {
       final newRow = row + direction.row;
       final newColumn = column + direction.column;
 
-      if (newRow >= 0 &&
-          newRow < board.rows &&
-          newColumn >= 0 &&
-          newColumn < board.columns) {
+      if (_isValidPosition(board, newRow, newColumn)) {
         board.cells[newRow][newColumn].neighboringMines++;
       }
     }
@@ -70,7 +67,25 @@ class GameEngine {
   bool openCell(Board board, int row, int column) {
     final cell = board.cells[row][column];
     cell.open();
+    if (cell.isEmpty) {
+      _openNeighbors(board, row, column);
+    }
     return cell.hasMine;
+  }
+
+  void _openNeighbors(Board board, int row, int column) {
+    for (final direction in _directions) {
+      final newRow = row + direction.row;
+      final newColumn = column + direction.column;
+
+      if (_isValidPosition(board, newRow, newColumn)) {
+        final neighbor = board.cells[newRow][newColumn];
+
+        if (!neighbor.isOpen) {
+          openCell(board, newRow, newColumn);
+        }
+      }
+    }
   }
 
   void revealAll(Board board) {
@@ -79,5 +94,12 @@ class GameEngine {
         cell.open();
       }
     }
+  }
+
+  bool _isValidPosition(Board board, int row, int column) {
+    return row >= 0 &&
+        row < board.rows &&
+        column >= 0 &&
+        column < board.columns;
   }
 }
