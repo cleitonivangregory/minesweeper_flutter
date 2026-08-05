@@ -1,3 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:minesweeper_flutter/src/engines/game_engine.dart';
+import 'package:minesweeper_flutter/src/models/board.dart';
 
-class GameViewModel extends ChangeNotifier {}
+class GameViewModel extends ChangeNotifier {
+  final _engine = GameEngine();
+
+  late final Board board;
+
+  GameViewModel() {
+    board = _engine.createBoard(rows: 9, columns: 9, mines: 10);
+  }
+}
