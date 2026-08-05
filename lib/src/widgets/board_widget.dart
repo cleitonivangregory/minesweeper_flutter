@@ -4,7 +4,8 @@ import 'package:minesweeper_flutter/src/widgets/cell_widget.dart';
 
 class BoardWidget extends StatelessWidget {
   final Board board;
-  const BoardWidget({super.key, required this.board});
+  final Function(int, int) onCellTap;
+  const BoardWidget({super.key, required this.board, required this.onCellTap});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +17,12 @@ class BoardWidget extends StatelessWidget {
 
         final cell = board.cells[row][column];
 
-        return CellWidget(cell: cell);
+        return CellWidget(
+          cell: cell,
+          onTap: () {
+            onCellTap(row, column);
+          },
+        );
       }),
     );
   }

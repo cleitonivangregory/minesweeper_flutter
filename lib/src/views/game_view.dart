@@ -14,7 +14,12 @@ class GameView extends StatelessWidget {
         child: ListenableBuilder(
           listenable: viewModel,
           builder: (_, _) {
-            return BoardWidget(board: viewModel.board);
+            return BoardWidget(
+              board: viewModel.board,
+              onCellTap: (row, column) {
+                viewModel.openCell(row, column);
+              },
+            );
           },
         ),
       ),

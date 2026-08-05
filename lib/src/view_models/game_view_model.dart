@@ -10,4 +10,10 @@ class GameViewModel extends ChangeNotifier {
   GameViewModel() {
     board = _engine.createBoard(rows: 9, columns: 9, mines: 10);
   }
+
+  void openCell(int row, int column) {
+    final cell = board.cells[row][column];
+    cell.open();
+    notifyListeners();
+  }
 }
