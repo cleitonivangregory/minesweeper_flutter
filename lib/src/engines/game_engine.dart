@@ -96,6 +96,17 @@ class GameEngine {
     }
   }
 
+  bool checkVictory(Board board) {
+    for (final row in board.cells) {
+      for (final cell in row) {
+        if (!cell.hasMine && !cell.isOpen) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
   bool _isValidPosition(Board board, int row, int column) {
     return row >= 0 &&
         row < board.rows &&
