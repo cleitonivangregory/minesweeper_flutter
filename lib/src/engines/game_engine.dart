@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:minesweeper_flutter/src/models/board.dart';
 import 'package:minesweeper_flutter/src/models/cell.dart';
+import 'package:minesweeper_flutter/src/models/game_status.dart';
 
 class GameEngine {
   static const List<({int row, int column})> _directions = [
@@ -58,19 +59,28 @@ class GameEngine {
       final newRow = row + direction.row;
       final newColumn = column + direction.column;
 
-      if (_isValidPosition(board, newRow, newColumn)) {
+      if (_validPosition(board, newRow, newColumn)) {
         board.cells[newRow][newColumn].neighboringMines++;
       }
     }
   }
 
-  bool openCell(Board board, int row, int column) {
+  GameStatus openCell(Board board, int row, int column) {
     final cell = board.cells[row][column];
-    cell.open();
-    if (cell.isEmpty) {
-      _openNeighbors(board, row, column);
+    if (!cell.isOpen) {
+      cell.open();
+      if (cell.hasMine) {
+        _revealBombs(board);
+        return GameStatus.lost;
+      }
+      if (cell.isEmpty) {
+        _openNeighbors(board, row, column);
+      }
+      if (_checkVictory(board)) {
+        return GameStatus.won;
+      }
     }
-    return cell.hasMine;
+    return GameStatus.playing;
   }
 
   void _openNeighbors(Board board, int row, int column) {
@@ -78,7 +88,7 @@ class GameEngine {
       final newRow = row + direction.row;
       final newColumn = column + direction.column;
 
-      if (_isValidPosition(board, newRow, newColumn)) {
+      if (_validPosition(board, newRow, newColumn)) {
         final neighbor = board.cells[newRow][newColumn];
 
         if (!neighbor.isOpen) {
@@ -88,15 +98,17 @@ class GameEngine {
     }
   }
 
-  void revealAll(Board board) {
+  void _revealBombs(Board board) {
     for (final row in board.cells) {
       for (final cell in row) {
-        cell.open();
+        if (cell.hasMine) {
+          cell.open();
+        }
       }
     }
   }
 
-  bool checkVictory(Board board) {
+  bool _checkVictory(Board board) {
     for (final row in board.cells) {
       for (final cell in row) {
         if (!cell.hasMine && !cell.isOpen) {
@@ -107,7 +119,7 @@ class GameEngine {
     return true;
   }
 
-  bool _isValidPosition(Board board, int row, int column) {
+  bool _validPosition(Board board, int row, int column) {
     return row >= 0 &&
         row < board.rows &&
         column >= 0 &&
