@@ -1,4 +1,4 @@
-package com.example.minesweeper_flutter
+package dev.gregory97.campo_minafo
 
 import io.flutter.embedding.android.FlutterActivity
 
